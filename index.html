@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demonstratieproeven fysica</title>
+<meta name="claude:search" content="Persoonlijke website met demonstratieproeven fysica over druk, uitzetting en gaswetten. Elke proef heeft een eigen pagina met schets, soms een filmpje, onderzoeksvraag, materiaal, werkwijze, verklaring, didactische aanpak en bron. Daarnaast pagina's over onderzoek, didactiek en een bronnenlijst. Lijkt op een digitaal laboschrift of portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: een studentenportfolio dat er verzorgd en rustig uitziet
+   IDEA een laboschrift: elke proef een bladzijde met een schets op ruitjespapier
+   PICTURE per proef een eigen lijnschets; op de startpagina samen een bord vol proeven
+   COLOUR wit papier, kobaltblauw voor kop en lijnen, waterblauw, één felle warmte-oranjerode accent
+   TYPE Archivo breed 800 voor titels + Source Sans 3
+   LAYOUT kobalt kopband met menu; proefpagina's met inhoudsmenu links, op gsm gestapeld */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1330);--ink:light-dark(#141a33,#eef0fb);--soft:light-dark(#4d5470,#b4bad4);--band:light-dark(#1d3bb3,#16287a);--bandink:#ffffff;--line:light-dark(#dfe3f1,#2a3260);--grid:light-dark(#e8ecfa,#1b2350);--water:light-dark(#9fd0ff,#2f6fb8);--glass:light-dark(#eef6ff,#1a2554);--heat:light-dark(#ff4f2b,#ff6a4a);--heatsoft:light-dark(#ffe1d9,#4a2130);--metal:light-dark(#c7ccd8,#59607a);--paper:light-dark(#ffffff,#141a3c);--chip:light-dark(#eef1ff,#1d2658)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(24px,3vw,30px)}
+h3{font-size:19px;letter-spacing:-.01em}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+header.top{background:var(--band);color:var(--bandink)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:14px max(5vw,16px);max-width:1240px;margin-inline:auto}
+.logo{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:18px;text-decoration:none;margin-right:auto}
+nav.menu{display:flex;flex-wrap:wrap;gap:4px}
+nav.menu a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:16px;min-height:44px;display:inline-flex;align-items:center}
+nav.menu a:hover{background:rgb(255 255 255/.12)}
+nav.menu a[aria-current]{background:#fff;color:#1d3bb3}
+a:focus-visible,button:focus-visible{outline:3px solid var(--heat);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:end;padding:8px max(5vw,16px) 40px;max-width:1240px;margin-inline:auto}
+.hero p{font-size:18px;max-width:58ch;margin:16px 0 0;opacity:.92}
+.topic{margin-top:40px}
+.topic:first-child{margin-top:0}
+.topic>h2{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:16px}
+.sub{margin-top:22px}
+.sub>h3{font:700 17px "Source Sans 3",sans-serif;color:var(--soft);margin-bottom:10px}
+.side .sl{display:block;font-size:13px;color:var(--soft);margin:10px 0 2px 13px}
+.reveal summary{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;background:var(--heat);color:#fff;font-weight:700;cursor:pointer;list-style:none}
+.reveal summary::-webkit-details-marker{display:none}
+.reveal[open] summary{background:var(--chip);color:var(--ink)}
+.reveal .hd,.reveal[open] .sh{display:none}
+.reveal[open] .hd{display:inline}
+.reveal>div{margin-top:12px}
+summary:focus-visible{outline:3px solid var(--heat);outline-offset:2px}
+.topic>h2 small{font:600 16px "Source Sans 3",sans-serif;color:var(--soft);letter-spacing:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--band)}
+.card .sk{aspect-ratio:3/2}
+.card div{padding:12px 14px 14px}
+.card b{display:block;font-size:17px;line-height:1.25}
+.card span{font-size:14px;color:var(--soft)}
+.card.off{border-style:dashed}
+.card.off .sk{opacity:.55}
+.sk{background-color:var(--glass);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px;display:block}
+.sk svg{width:100%;height:100%;display:block}
+.ln{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.th{stroke-width:1.4}
+.fw{fill:var(--water)}
+.fh{fill:var(--heat)}
+.fs{fill:var(--heatsoft)}
+.fg{fill:var(--glass)}
+.fm{fill:var(--metal)}
+.fp{fill:var(--paper)}
+.ah{stroke:var(--heat)}
+.da{stroke-dasharray:5 6}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.side{position:sticky;top:16px;font-size:15px}
+.side h3{font-size:15px;margin:18px 0 6px;color:var(--soft);font-family:"Source Sans 3",sans-serif;font-stretch:100%;letter-spacing:0;font-weight:700}
+.side h3:first-child{margin-top:0}
+.side a{display:block;text-decoration:none;padding:6px 10px;border-radius:6px;border-left:3px solid transparent}
+.side a:hover{background:var(--chip)}
+.side a[aria-current]{border-left-color:var(--heat);background:var(--chip);font-weight:700}
+.pick{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{background:var(--chip);border-radius:99px;padding:3px 12px;font-size:15px;font-weight:600;white-space:nowrap}
+.chip.hot{background:var(--heat);color:#fff}
+.media{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0 32px}
+.media .sk{border-radius:12px;border:1px solid var(--line);aspect-ratio:3/2}
+.slot{border:2px dashed var(--line);border-radius:12px;display:grid;place-content:center;text-align:center;padding:20px;color:var(--soft);aspect-ratio:3/2}
+.slot b{color:var(--ink);font-size:17px}
+.vid{margin:0;display:flex;flex-direction:column;align-items:center}
+.vid figcaption{text-align:center}
+.vid video{height:min(560px,80vh);width:auto;max-width:100%;aspect-ratio:9/16;object-fit:cover;background:#0b0f22;border-radius:12px;border:1px solid var(--line);display:block}
+figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.ask{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(20px,2.4vw,26px);line-height:1.2;border-left:6px solid var(--heat);padding:4px 0 4px 18px;margin:0 0 32px;letter-spacing:-.01em}
+.secs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px}
+.sec{border-top:2px solid var(--ink);padding-top:12px}
+.sec.full{grid-column:1/-1}
+.sec h3{margin-bottom:8px}
+.sec p{margin:0 0 10px}
+.sec ul,.sec ol{margin:0;padding-left:1.3em}
+.sec li{margin-bottom:4px}
+.todo{border:2px dashed var(--heat);border-radius:10px;padding:12px 14px;color:var(--soft);font-style:italic;background:color-mix(in srgb,var(--heatsoft) 35%,transparent)}
+.didac dt{font-weight:700;margin-top:8px}
+.didac dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}
+.pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
+.pn a{text-decoration:none;font-weight:700;padding:10px 0;min-height:44px}
+.lead{font-size:19px;max-width:65ch;margin:12px 0 28px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{border-bottom:2px solid var(--ink);font-weight:700;white-space:nowrap}
+td a{font-weight:600}
+.refl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+.refl div{border:1px solid var(--line);border-radius:12px;padding:16px}
+.refl h3{font-size:17px;margin-bottom:8px}
+.apa{padding-left:0;list-style:none}
+.apa li{padding-left:2em;text-indent:-2em;margin-bottom:12px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+[hidden]{display:none!important}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.side{display:none}.pick{display:block;margin-bottom:20px}.pick select{width:100%;font:16px "Source Sans 3",sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);min-height:44px}}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.media,.secs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em}.stack td::before{content:attr(data-l);font-weight:700;float:left;width:7em;margin-left:-7.5em}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="#home">Demonstratieproeven fysica</a>
+    <nav class="menu" aria-label="Hoofdmenu">
+      <a href="#home">Proeven</a>
+      <a href="#onderzoek">Onderzoek</a>
+      <a href="#didactiek">Didactiek</a>
+      <a href="#bronnen">Bronnen</a>
+    </nav>
+  </div>
+  <div class="hero" id="hero">
+    <div>
+      <h1>Proeven over druk, uitzetting en gaswetten</h1>
+      <p>Mijn demonstratieproeven uit vakdidactiek fysica 2 (2026–2027).</p>
+    </div>
+  </div>
+</header>
+
+<main id="view" class="band"><div class="wrap" id="out"></div></main>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Demonstratieproeven fysica · vakdidactiek fysica 2 · 2026–2027</span>
+    <span>Schetsen: eigen tekeningen</span>
+  </div>
+</footer>
+
+<script>
+{
+const LES={1:'Les 1 · 1 oktober 2026',2:'Les 2 · 15 oktober 2026'};
+const TOPICS=[
+  {id:'druk',t:'Druk',d:'luchtdruk, Bernoulli, kracht en oppervlakte',subs:[{id:'luchtdruk',t:'Luchtdruk'},{id:'kracht',t:'Kracht en oppervlakte'},{id:'water',t:'Druk in water'},{id:'stroming',t:'Stromende lucht'}]},
+  {id:'uitzetting',t:'Uitzetting',d:'vloeistoffen en vaste stoffen zetten uit bij opwarmen'},
+  {id:'gaswetten',t:'Gaswetten',d:'druk, volume en temperatuur van een gas'}
+];
+const P=[
+{id:'pingpong',t:'Blazen tussen pingpongballen',topic:'druk',les:1,
+ q:'Wat gebeurt er als je tussen twee hangende pingpongballen blaast?',
+ mat:['2 pingpongballen aan een draad','rietje','statief'],
+ stap:['Hang de ballen een paar cm uit elkaar.','Blaas ertussen met het rietje.'],
+ uitleg:'De ballen gaan naar elkaar toe. Snel stromende lucht heeft een lagere druk, dus de buitenlucht duwt ze samen (Bernoulli).',
+ poe:'Gaan de ballen uit elkaar of naar elkaar toe?',
+ mis:'De buitenlucht duwt, de stroming zuigt niet.',
+ plan:'Pingpongballen meebrengen.',
+ apa:'Stichting Proefjes. (z.d.). <i>Blazen tussen pingpongballen</i> (proefje 054). Proefjes.nl.',url:'https://www.proefjes.nl/proefje/054'},
+{id:'duikboot',t:'Duikboot',topic:'druk',les:1,
+ q:'Hoe kan een duikboot zinken en weer bovenkomen?',
+ mat:['flesje met rietje','plasticine','bak water'],
+ stap:['Sluit het rietje met plasticine af in het flesje.','Zuig lucht weg: de duikboot zinkt.','Blaas lucht in: hij stijgt.'],
+ uitleg:'Meer water in het flesje maakt de gemiddelde dichtheid groter dan die van water: hij zinkt. Met meer lucht wint de archimedeskracht.',
+ poe:'Moet je blazen of zuigen om hem te laten zinken?',
+ mis:'Niet het gewicht alleen telt, wel de gemiddelde dichtheid.',
+ plan:'Flesje en plasticine meebrengen.',
+ apa:'Stichting Proefjes. (z.d.). <i>Duikboot</i> (proefje 074). Proefjes.nl.',url:'https://www.proefjes.nl/proefje/074'},
+{id:'sterke-lucht',t:'Sterke lucht',topic:'druk',les:1,
+ q:'Kan je met je adem een emmer water optillen?',
+ mat:['grote ballon met buisje','emmer met water'],
+ stap:['Leg de ballon onder de emmer.','Blaas hem op via het buisje.'],
+ uitleg:'Een kleine overdruk op een groot oppervlak geeft een grote kracht (F = p · A).',
+ poe:'Lukt het om de emmer op te tillen?',
+ mis:'Druk is niet hetzelfde als kracht.',
+ plan:'Grote ballon niet aanwezig.',
+ apa:'De proefjeskoffer. (z.d.). <i>Sterke lucht</i> (experiment 7).',url:'https://9f2151ce-c524-4cad-bf23-95e4d8e11249.filesusr.com/ugd/34ce40_94a431b11e4f4cf18c917de77154e13c.pdf'},
+{id:'munt',t:'Munt uit het water halen',topic:'druk',les:1,
+ q:'Hoe haal je een munt uit het water zonder natte vingers?',
+ mat:['bord met water','munt','kaarsje','glas'],
+ stap:['Leg de munt in het water en zet het kaarsje in het midden.','Zet het glas omgekeerd over de brandende kaars.'],
+ uitleg:'De lucht in het glas koelt af als de vlam dooft. De druk daalt en de buitenlucht duwt het water het glas in.',
+ poe:'Wat doet het water als je het glas over de kaars zet?',
+ mis:'Het komt niet door "opgebruikte zuurstof", maar door afkoeling.',
+ veil:'Open vlam.',
+ plan:'Muntje meebrengen.',
+ apa:'Chemieleerkracht. (z.d.). <i>Steel de munt in water</i>.',url:'http://chemieleerkracht.blackbox.website/index.php/steel-de-munt-in-water-2/'},
+{id:'maizena',t:'Niet-Newtoniaanse vloeistof',topic:'druk',les:1,
+ q:'Hoe komt het dat je vinger in maizena met water zakt, maar dat je vuist terugbotst?',
+ mat:['kom','maizena','water'],
+ stap:['Meng 2 delen maizena met 1 deel water.','Roer traag, sla er dan hard op.'],
+ uitleg:'Maizena met water bestaat uit kleine korrels zetmeel met water ertussen. Hoe het mengsel reageert op druk (p = F / A), hangt af van hoe snel je die druk zet.</p><p><b>Traag met een vinger duwen.</b> De druk bouwt rustig op. Het water heeft tijd om tussen de korrels door weg te stromen, en de korrels glijden langs elkaar. Het mengsel geeft mee en je vinger zakt erin, ook al is het oppervlak van een vinger klein.</p><p><b>Hard met een vuist slaan.</b> Er komt in een fractie van een seconde een grote druk op. Het water wordt tussen de korrels weggeduwd, maar kan niet snel genoeg wegstromen. De korrels klemmen tegen elkaar en vormen even een stevig netwerk dat de druk opvangt. Het mengsel gedraagt zich als een vaste stof en je vuist botst terug.</p><p>Zodra de druk wegvalt, vloeit het water terug tussen de korrels en wordt het mengsel weer vloeibaar. Omdat de stroperigheid (viscositeit) afhangt van hoe snel je drukt, noemen we het een niet-newtoniaanse vloeistof.',
+ poe:'Wat gebeurt er als je er hard op slaat?',
+ mis:'Een stof is niet altijd gewoon vast of vloeibaar.',
+ plan:'Zetmeel meebrengen.',
+ apa:'Technopolis. (z.d.). <i>Kan je lopen op een vloeistof?</i>',url:'https://www.technopolis.be/nl/proefjes/kan-je-lopen-op-een-vloeistof-1/'},
+{id:'blikje',t:'Een blikje verkreukelen',topic:'druk',les:1,
+ q:'Kan luchtdruk een blikje platdrukken?',
+ mat:['blikje met wat water','warmtebron','tang','ijswater'],
+ stap:['Verwarm het blikje tot er stoom uitkomt.','Draai het met de tang om in het ijswater.'],
+ uitleg:'De stoom condenseert, binnen valt de druk weg en de luchtdruk buiten drukt het blikje plat.',
+ poe:'Wat gebeurt er met het blikje in het ijswater?',
+ mis:'Het blikje wordt niet gezogen, maar geduwd.',
+ veil:'Bril en tang.',
+ plan:'Blikje meebrengen.',
+ apa:'wikiHow. (z.d.). <i>Een blikje verkreukelen met luchtdruk</i>.',url:'https://nl.wikihow.com/Een-blikje-verkreukelen-met-luchtdruk'},
+{id:'ballon',t:'Zelfopblazende ballon',topic:'gaswetten',les:2,
+ q:'Kan een ballon zichzelf opblazen?',
+ mat:['fles met ballon','heet water','ijswater'],
+ stap:['Zet de fles in heet water.','Zet ze daarna in ijswater.'],
+ uitleg:'Warme lucht zet uit en blaast de ballon op; koude lucht krimpt. Bij gelijke druk is V evenredig met T (Gay-Lussac).',
+ poe:'Wat doet de ballon in ijswater?',
+ mis:'Het gaat om uitzetten, niet om "warme lucht stijgt".',
+ plan:'Materiaal aanwezig.',
+ apa:'Stichting Proefjes. (z.d.). <i>Ballon in een fles met warm/koud water</i> (proefje 078). Proefjes.nl.',url:'https://www.proefjes.nl/proefje/078'},
+{id:'thermometer',t:'Maak je eigen thermometer',topic:'uitzetting',les:2,
+ q:'Hoe werkt een vloeistofthermometer?',
+ mat:['fles met gekleurd water','rietje','klei','warm en koud water'],
+ stap:['Sluit de fles af met klei rond het rietje.','Zet ze in warm en koud water en markeer het niveau.'],
+ uitleg:'Het water zet uit bij opwarmen. Het smalle rietje maakt die kleine verandering goed zichtbaar.',
+ poe:'Stijgt of daalt het water in warm water?',
+ mis:'Laat leerlingen zelf een schaal maken.',
+ plan:'Siroop en klei niet aanwezig.',
+ apa:'Maak het met techniek. (z.d.). <i>Maak een thermometer</i>.',url:'https://maakhetmettechniek.nl/maak-een-thermometer/'},
+{id:'metaal',t:'Uitzetten van metaal',topic:'uitzetting',les:2,
+ q:'Wordt een metalen staaf langer als je ze verwarmt?',
+ mat:['metalen buis','naald met wijzer','kaarsjes','blokjes'],
+ stap:['Leg de buis op de blokjes, met de naald onder één uiteinde.','Verwarm de buis en kijk naar de wijzer.'],
+ uitleg:'Als je het metaal verwarmt, trillen de deeltjes sneller en nemen ze meer ruimte in. Daardoor wordt de buis een klein beetje langer. Het uiteinde schuift over de naald en laat ze meerollen, waardoor de wijzer draait. Zo wordt een heel kleine verlenging toch zichtbaar.',
+ poe:'Wat doet de wijzer als we de buis verwarmen?',
+ mis:'Ook vaste stoffen zetten uit (denk aan uitzetvoegen).',
+ veil:'Hete buis laten afkoelen.',
+ plan:'Opstelling zelf maken.',
+ tijd:30,
+ erv:'Het duurt eventjes tot de opstelling gebouwd is. Ook het uitzetten zelf duurt een eeuwigheid. Maar het is een leuke manier om de uitzetting zo te zien.',
+ vid:'media/metaal.mp4',poster:'media/metaal-poster.jpg',vcap:'Eigen opname van de proef.',
+ apa:'NVON. (z.d.). <i>Proevenboek 61a: het uitzetten van metaal</i>.',url:'https://www.nvon.nl/leswerk/proevenboek-61a-het-uitzetten-van-metaal'},
+{id:'marshmallow',t:'Marshmallows in een vacuümstolp',topic:'gaswetten',les:2,
+ q:'Wat doet een marshmallow als je de lucht wegpompt?',
+ mat:['marshmallows','vacuümpomp met stolp'],
+ stap:['Pomp de lucht onder de stolp weg.','Laat de lucht weer binnen.'],
+ uitleg:'<b>Uitzetten.</b> Een marshmallow zit vol kleine luchtbelletjes. Pomp je de lucht onder de stolp weg, dan daalt de luchtdruk buiten. De lucht in de belletjes duwt nu harder naar buiten dan er nog op gedrukt wordt, dus de belletjes zetten uit tot de druk binnen en buiten weer gelijk is (p · V = constant, Boyle). De dunne wandjes van suiker en gelatine rekken op en een deel ervan scheurt. Door die scheurtjes ontsnapt lucht, die de pomp wegzuigt.</p><p><b>Krimpen.</b> Laat je de lucht weer binnen, dan drukt de normale luchtdruk op de marshmallow. De weinige lucht die nog in de belletjes zit, wordt samengedrukt tot ze dezelfde druk heeft als buiten. Omdat er minder lucht in zit dan in het begin, past ze in een veel kleiner volume, en de gescheurde belletjes klappen dicht. Daarom wordt de marshmallow kleiner dan bij de start, en ook gerimpeld en taaier. Er verdampt in het vacuüm ook wat water, waardoor hij een beetje uitdroogt.',
+ poe:'Wat gebeurt er als we de lucht wegpompen?',
+ mis:'Het vacuüm trekt niet; de lucht binnenin zet uit.',
+ plan:'Marshmallows meebrengen.',
+ tijd:5,
+ erv:'Een heel gemakkelijke proef, en het is leuk voor leerlingen om de marshmallow te zien krimpen.',
+ vid:'media/marshmallow.mp4',poster:'media/marshmallow-poster.jpg',vcap:'Eigen opname van de proef.',
+ apa:'<i>Marshmallow in vacuum</i> [Video]. (2014). YouTube. Geraadpleegd op 4 oktober 2026.',url:'https://www.youtube.com/watch?v=bWd31AefKns'}
+];
+
+const S={
+pingpong:`<path class="ln" d="M40 18H200"/><path class="ln th" d="M100 18V90M140 18V90"/><circle class="ln fp" cx="100" cy="104" r="15"/><circle class="ln fp" cx="140" cy="104" r="15"/><path class="ln ah da" d="M120 150V64"/><path class="ln ah" d="M113 72l7-10 7 10"/><path class="ln" d="M120 158v-12"/><path class="ln ah" d="M70 104h10M74 98l7 6-7 6M170 104h-10M166 98l-7 6 7 6"/>`,
+duikboot:`<path class="ln fw" d="M40 58H200V140H40Z"/><path class="ln" d="M40 30V140H200V30"/><rect class="ln fg" x="86" y="96" width="62" height="26" rx="10"/><path class="ln fg" d="M148 103h10v12h-10"/><path class="ln th" d="M158 109h12V18h24"/><circle class="ln th fp" cx="104" cy="82" r="4"/><circle class="ln th fp" cx="114" cy="70" r="3"/>`,
+'sterke-lucht':`<ellipse class="ln fs" cx="120" cy="128" rx="64" ry="14"/><path class="ln fg" d="M82 114H158L168 40H72Z"/><path class="ln fw" d="M76 64H164L158 114H82Z"/><path class="ln" d="M56 128Q24 128 22 92"/><path class="ln ah" d="M120 112V100M113 106l7-8 7 8"/>`,
+munt:`<ellipse class="ln fw" cx="120" cy="130" rx="96" ry="11"/><path class="ln fg" d="M92 132V58H148V132"/><path class="fw" d="M93.5 104H146.5V131H93.5Z"/><path class="ln" d="M92 104H148"/><rect class="ln fp" x="114" y="84" width="12" height="22"/><path class="fh" d="M120 70q6 8 0 13q-6-5 0-13Z"/><ellipse class="ln fs" cx="52" cy="128" rx="13" ry="4"/><path class="ln ah" d="M76 120l10-10M82 108l5 2 0 5"/>`,
+maizena:`<path class="ln fs" d="M40 82Q120 170 200 82Z"/><path class="ln" d="M40 82H200"/><path class="ln fp" d="M98 26h44v26q-22 10-44 0Z"/><path class="ln ah" d="M120 58v14M113 66l7 8 7-8"/><path class="ln th" d="M80 96q10 6 22 2M138 98q12 4 22-2"/>`,
+blikje:`<path class="ln fw" d="M34 102Q120 170 206 102Z"/><path class="ln" d="M34 102H206"/><rect class="ln fp" x="70" y="108" width="14" height="12" rx="2"/><rect class="ln fp" x="150" y="112" width="14" height="12" rx="2"/><path class="ln fm" d="M100 40H140L136 62L142 80L134 98H106L98 80L104 62Z"/><path class="ln th" d="M140 50L186 20M140 62L188 32"/><path class="ln ah" d="M86 70h10M154 70h-10"/>`,
+ballon:`<path class="ln fs" d="M40 96Q120 172 200 96Z"/><path class="ln" d="M40 96H200"/><path class="ln fg" d="M104 128V76Q104 66 113 62V50H127V62Q136 66 136 76V128Z"/><path class="fh" d="M106 48Q120 4 134 48Z"/><path class="ln" d="M106 48Q120 4 134 48"/><path class="ln ah th" d="M64 90q-6-10 0-18M176 90q-6-10 0-18M156 116q-6-10 0-18"/>`,
+thermometer:`<rect class="ln fg" x="84" y="74" width="72" height="66" rx="8"/><path class="fh" d="M85 92H155V139H85Z" opacity=".75"/><path class="ln fs" d="M106 58H134V76H106Z"/><rect class="ln fp" x="116" y="12" width="8" height="112"/><rect class="fh" x="117.5" y="34" width="5" height="90"/><path class="ln th" d="M134 20h10M134 34h10M134 48h10"/>`,
+metaal:`<rect class="ln fm" x="18" y="58" width="204" height="12" rx="3"/><path class="ln fs" d="M24 70h22v40H24Z"/><path class="ln fs" d="M184 76h22v34h-22Z"/><circle class="ln fp" cx="196" cy="73" r="3"/><path class="ln ah" d="M196 73L224 30"/><g><rect class="ln fp" x="82" y="112" width="10" height="28"/><rect class="ln fp" x="114" y="112" width="10" height="28"/><rect class="ln fp" x="146" y="112" width="10" height="28"/><path class="fh" d="M87 76q8 14 0 32q-8-18 0-32ZM119 76q8 14 0 32q-8-18 0-32ZM151 76q8 14 0 32q-8-18 0-32Z"/></g>`,
+marshmallow:`<rect class="ln fm" x="36" y="130" width="150" height="10" rx="2"/><path class="ln fg" d="M54 130V62Q54 22 111 22Q168 22 168 62V130"/><rect class="ln fp" x="78" y="100" width="28" height="28" rx="9"/><rect class="ln fp" x="116" y="94" width="34" height="34" rx="11"/><path class="ln" d="M186 135h14v-30"/><rect class="ln fs" x="192" y="78" width="34" height="28" rx="4"/><path class="ln ah th" d="M72 90l-6-6M154 86l6-6M111 72v-8"/>`
+};
+const sketch=id=>`<span class="sk"><svg viewBox="0 0 240 160" role="img" aria-label="Schets van de opstelling">${S[id]||''}</svg></span>`;
+const SUB={munt:'luchtdruk',blikje:'luchtdruk','sterke-lucht':'kracht',maizena:'kracht',duikboot:'water',pingpong:'stroming'};
+const subsOf=t=>TOPICS.find(x=>x.id===t).subs;
+const bySub=s=>P.filter(p=>SUB[p.id]===s);
+const byTopic=t=>{const s=subsOf(t);return s?s.flatMap(x=>bySub(x.id)):P.filter(p=>p.topic===t)};
+const subName=p=>{const s=subsOf(p.topic);return s?s.find(x=>x.id===SUB[p.id])?.t:''};
+const out=document.getElementById('out');
+const hero=document.getElementById('hero');
+const todo=t=>`<p class="todo">${t}</p>`;
+
+const cards=l=>`<div class="cards">${l.map(p=>`<a class="card" href="#${p.id}">${sketch(p.id)}<div><b>${p.t}</b>${p.tijd?`<span>${p.tijd} minuten</span>`:''}</div></a>`).join('')}</div>`;
+const home=()=>TOPICS.map(t=>`<section class="topic"><h2>${t.t}</h2>${t.subs?t.subs.map(s=>`<div class="sub"><h3>${s.t}</h3>${cards(bySub(s.id))}</div>`).join(''):cards(byTopic(t.id))}</section>`).join('');
+
+const lnk=cur=>p=>`<a href="#${p.id}"${p.id===cur?' aria-current="page"':''}>${p.t}</a>`;
+const side=cur=>`<aside class="side" aria-label="Proeven">${TOPICS.map(t=>`<h3>${t.t}</h3>${t.subs?t.subs.map(s=>`<span class="sl">${s.t}</span>${bySub(s.id).map(lnk(cur)).join('')}`).join(''):byTopic(t.id).map(lnk(cur)).join('')}`).join('')}</aside>`;
+const opt=cur=>p=>`<option value="${p.id}"${p.id===cur?' selected':''}>${p.t}</option>`;
+const pick=cur=>`<label class="pick">Ga naar proef <select id="pk">${TOPICS.map(t=>t.subs?t.subs.map(s=>`<optgroup label="${t.t} · ${s.t}">${bySub(s.id).map(opt(cur)).join('')}</optgroup>`).join(''):`<optgroup label="${t.t}">${byTopic(t.id).map(opt(cur)).join('')}</optgroup>`).join('')}</select></label>`;
+const ORD=TOPICS.flatMap(t=>byTopic(t.id));
+
+const proef=p=>{
+ const i=ORD.indexOf(p),prev=ORD[i-1],next=ORD[i+1],tp=TOPICS.find(t=>t.id===p.topic),sn=subName(p);
+ const bron=`<section class="sec full"><h3>Bron</h3><p class="src">${p.apa} <a href="${p.url}">${p.url}</a></p></section>`;
+ const body=p.off?`
+  <p class="ask">${p.q}</p>
+  <div class="secs">
+   <section class="sec full"><h3>Waarom niet uitgevoerd</h3><p>${p.why}</p></section>
+   ${bron}
+  </div>`:`
+  <p class="ask">${p.q}</p>
+  <div class="secs">
+   <section class="sec"><h3>Materiaal</h3><ul>${p.mat.map(m=>`<li>${m}</li>`).join('')}</ul></section>
+   <section class="sec"><h3>Werkwijze</h3><ol>${p.stap.map(m=>`<li>${m}</li>`).join('')}</ol></section>
+   <section class="sec"><h3>In de klas</h3><p><b>Tijd:</b> ${p.tijd?p.tijd+' minuten':'<i>nog uit te testen</i>'}<br><b>Voorspel:</b> ${p.poe}<br><b>Let op:</b> ${p.mis}${p.veil?`<br><b>Veiligheid:</b> ${p.veil}`:''}</p></section>
+   <section class="sec"><h3>Verklaring</h3><details class="reveal"><summary><span class="sh">Toon verklaring</span><span class="hd">Verberg verklaring</span></summary><div><p>${p.uitleg}</p></div></details></section>
+   <section class="sec full"><h3>Mijn ervaring</h3>${p.erv?`<p>${p.erv}</p>`:todo('Nog in te vullen: wat zag ik en wat paste ik aan?')}</section>
+   ${bron}
+  </div>`;
+ return `<div class="layout">${side(p.id)}<article>${pick(p.id)}
+  <div class="chips"><span class="chip">${tp.t}${sn?' · '+sn:''}</span>${p.tijd?`<span class="chip hot">${p.tijd} minuten</span>`:''}${p.off?'<span class="chip">niet uitgevoerd</span>':''}</div>
+  <h1>${p.t}</h1>
+  <div class="media">${sketch(p.id)}${p.vid?`<figure class="vid"><video controls playsinline preload="metadata" poster="${p.poster||''}" src="${p.vid}" aria-label="Filmpje van de proef ${p.t}"></video><figcaption>${p.vcap||''}</figcaption></figure>`:`<div class="slot"><div><b>Foto of filmpje</b><br>Nog toe te voegen</div></div>`}</div>
+  ${body}
+  <nav class="pn" aria-label="Vorige en volgende proef">${prev?`<a href="#${prev.id}">← ${prev.t}</a>`:'<span></span>'}${next?`<a href="#${next.id}">${next.t} →</a>`:''}</nav>
+ </article></div>`;
+};
+
+const done=P.filter(p=>!p.off);
+const pages={
+onderzoek:()=>`<h1>Onderzoeksgebaseerd leren</h1>
+ <p class="lead">Elke proef vertrekt van een onderzoeksvraag.</p>
+ <div class="scroll" style="margin:16px 0 40px"><table class="stack"><thead><tr><th>Proef</th><th>Onderzoeksvraag</th></tr></thead><tbody>
+ ${done.map(p=>`<tr><td><a href="#${p.id}">${p.t}</a></td><td>${p.q}</td></tr>`).join('')}
+ </tbody></table></div>
+ <h2>Reflectie</h2>
+ <div class="refl"><div>${todo('Welke proef lukte niet meteen, wat paste ik aan en welke bron was het best?')}</div></div>`,
+didactiek:()=>`<h1>Didactiek</h1>
+ <p class="lead">Elke proef start met een voorspelvraag: voorspellen, waarnemen, verklaren.</p>
+ <div class="scroll" style="margin:16px 0 40px"><table class="stack"><thead><tr><th>Proef</th><th>Voorspelvraag</th><th>Let op</th></tr></thead><tbody>
+ ${done.map(p=>`<tr><td><a href="#${p.id}">${p.t}</a></td><td>${p.poe}</td><td>${p.mis}</td></tr>`).join('')}
+ </tbody></table></div>`,
+bronnen:()=>`<h1>Bronnen</h1>
+ <p class="lead">De schetsen zijn eigen tekeningen.</p>
+ <ul class="apa">${[...P].sort((a,b)=>a.apa.replace(/<[^>]+>/g,'').localeCompare(b.apa.replace(/<[^>]+>/g,''),'nl')).map(p=>`<li>${p.apa} <a href="${p.url}">${p.url}</a></li>`).join('')}</ul>`
+};
+
+const show=()=>{
+ const h=location.hash.slice(1)||'home';
+ const p=P.find(x=>x.id===h);
+ hero.hidden=h!=='home';
+ out.innerHTML=p?proef(p):(pages[h]||home)();
+ const key=p?'home':(pages[h]?h:'home');
+ document.querySelectorAll('nav.menu a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+key));
+ const pk=document.getElementById('pk');
+ if(pk)pk.addEventListener('change',()=>{location.hash=pk.value});
+ document.title=p?p.t+' · Demonstratieproeven':'Demonstratieproeven fysica';
+ window.scrollTo(0,0);
+};
+window.addEventListener('hashchange',show);
+show();
+}
+</script>
+</body>
+</html>
